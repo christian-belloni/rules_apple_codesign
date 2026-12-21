@@ -2,7 +2,7 @@
 
 import sys
 
-from private.codesign import main
+from tools.codesign import main
 
 if __name__ == "__main__":
     sys.exit(main(default_mode="native"))

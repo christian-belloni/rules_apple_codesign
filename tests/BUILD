@@ -4,5 +4,5 @@ py_test(
     name = "codesign_test",
     srcs = ["codesign_test.py"],
     main = "codesign_test.py",
-    deps = ["//:codesign_lib"],
+    deps = ["//tools:codesign_lib"],
 )

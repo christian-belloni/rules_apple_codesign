@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-from private.codesign import (
+from tools.codesign import (
     import_command,
     keychain_partition_command,
     keychain_setup_commands,

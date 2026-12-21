@@ -27,7 +27,7 @@ import subprocess
 import sys
 import tempfile
 
-from private.payload import copy
+from tools.payload import copy
 
 _BUNDLE_SUFFIXES = (".app", ".appex", ".bundle", ".framework", ".xpc")
 

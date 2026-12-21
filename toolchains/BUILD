@@ -5,12 +5,12 @@ package(default_visibility = ["//visibility:public"])
 # Apple's codesign, only on a macOS execution platform.
 declare_codesign_toolchain(
     name = "native",
-    codesign = "//:native",
+    codesign = "//tools:native",
     exec_compatible_with = ["@platforms//os:macos"],
 )
 
 # rcodesign, on any host.
 declare_codesign_toolchain(
     name = "portable",
-    codesign = "//:portable",
+    codesign = "//tools:portable",
 )
