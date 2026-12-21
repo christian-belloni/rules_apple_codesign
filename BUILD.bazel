@@ -1,3 +1,4 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 
 package(default_visibility = ["//visibility:public"])
@@ -21,4 +22,33 @@ string_flag(
 alias(
     name = "rcodesign",
     actual = "@rcodesign//:rcodesign",
+)
+
+bzl_library(
+    name = "private_rules",
+    srcs = [
+        "//private:codesign_rule.bzl",
+        "//private:providers.bzl",
+        "//private:signing.bzl",
+        "//private:toolchain.bzl",
+    ],
+    deps = ["@bazel_skylib//rules:common_settings"],
+)
+
+bzl_library(
+    name = "codesign_bzl",
+    srcs = ["codesign.bzl"],
+    deps = [":private_rules"],
+)
+
+bzl_library(
+    name = "providers_bzl",
+    srcs = ["providers.bzl"],
+    deps = [":private_rules"],
+)
+
+bzl_library(
+    name = "signing_bzl",
+    srcs = ["signing.bzl"],
+    deps = [":private_rules"],
 )
