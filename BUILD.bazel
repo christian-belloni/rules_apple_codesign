@@ -1,0 +1,52 @@
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "codesign.bzl",
+    "extensions.bzl",
+    "providers.bzl",
+    "signing.bzl",
+])
+
+toolchain_type(name = "codesign_toolchain_type")
+
+# Global override for the password file path read at execution time.
+string_flag(
+    name = "signing_password_path",
+    build_setting_default = "",
+)
+
+# The prebuilt rcodesign, for rules that staple notarization tickets.
+alias(
+    name = "rcodesign",
+    actual = "@rcodesign//:rcodesign",
+)
+
+py_library(
+    name = "codesign_lib",
+    srcs = [
+        "//private:__init__.py",
+        "//private:codesign.py",
+        "//private:payload.py",
+    ],
+)
+
+py_binary(
+    name = "native",
+    srcs = ["native.py"],
+    main = "native.py",
+    deps = [":codesign_lib"],
+)
+
+py_binary(
+    name = "portable",
+    srcs = ["portable.py"],
+    data = ["@rcodesign"],
+    main = "portable.py",
+    deps = [
+        ":codesign_lib",
+        "@rules_python//python/runfiles",
+    ],
+)
