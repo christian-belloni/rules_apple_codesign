@@ -25,7 +25,7 @@ Signing credentials and parameters.
 | <a id="SigningInfo-password_env"></a>password_env |  str: environment variable holding the certificate password.    |
 | <a id="SigningInfo-password_file"></a>password_file |  File or None: password file passed as an action input (from password_file).    |
 | <a id="SigningInfo-password_path"></a>password_path |  str: path to a password file read at execution time (an input when it comes from password_file).    |
-| <a id="SigningInfo-platform"></a>platform |  str: windows, android or apple.    |
+| <a id="SigningInfo-platform"></a>platform |  str: windows, android or apple (informational).    |
 | <a id="SigningInfo-timestamp_url"></a>timestamp_url |  str: RFC3161 timestamp server, or empty.    |
 
 

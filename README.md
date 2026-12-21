@@ -1,8 +1,10 @@
 # rules_apple_codesign
 
 Hermetic Apple codesigning for Bazel: a normalized wrapper over Apple's
-`codesign` and the portable `rcodesign`, a toolchain for it, and the signing
-configuration shared by Apple, Android and Windows signing rules.
+`codesign` and the portable `rcodesign`, a toolchain for it, and the generic
+signing configuration (`SigningInfo`/`signing_config`) consumed by Apple,
+Android and Windows signing rules. The module itself signs Apple artifacts;
+the Android and Windows signers live in the consuming ruleset.
 
 The wrapper handles bundles and nested code, PKCS#12 certificates with
 password files, entitlements, notarization flags and signature verification.
