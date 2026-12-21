@@ -1,5 +1,5 @@
-"""Providers for signing rules."""
+"""Providers for Apple codesigning rules."""
 
-load("//private:providers.bzl", _SigningInfo = "SigningInfo")
+load("//private:providers.bzl", _AppleSigningInfo = "AppleSigningInfo")
 
-SigningInfo = _SigningInfo
+AppleSigningInfo = _AppleSigningInfo

@@ -1,12 +1,12 @@
 """The generic `codesign` rule."""
 
-load("//private:providers.bzl", "SigningInfo")
+load("//private:providers.bzl", "AppleSigningInfo")
 load("//private:toolchain.bzl", "CODESIGN_TOOLCHAIN_TYPE")
 
 visibility(["//:__pkg__", "//docs:__pkg__"])
 
 def _codesign_impl(ctx):
-    signing = ctx.attr.signing[SigningInfo]
+    signing = ctx.attr.signing[AppleSigningInfo]
     source = ctx.file.src
 
     extension = "." + source.extension if source.extension else ""
@@ -28,8 +28,8 @@ def _codesign_impl(ctx):
         inputs.append(signing.password_file)
     if signing.password_env:
         args.add("--password-env", signing.password_env)
-    if signing.extra.get("keychain"):
-        args.add("--keychain", signing.extra["keychain"])
+    if signing.keychain:
+        args.add("--keychain", signing.keychain)
     if signing.timestamp_url:
         args.add("--timestamp-url", signing.timestamp_url)
     if ctx.attr.notarization:
@@ -71,7 +71,7 @@ codesign = rule(
         "signing": attr.label(
             doc = "Signing credentials.",
             mandatory = True,
-            providers = [SigningInfo],
+            providers = [AppleSigningInfo],
         ),
         "src": attr.label(
             allow_single_file = True,

@@ -1,10 +1,10 @@
 # rules_apple_codesign
 
 Hermetic Apple codesigning for Bazel: a normalized wrapper over Apple's
-`codesign` and the portable `rcodesign`, a toolchain for it, and the generic
-signing configuration (`SigningInfo`/`signing_config`) consumed by Apple,
-Android and Windows signing rules. The module itself signs Apple artifacts;
-the Android and Windows signers live in the consuming ruleset.
+`codesign` and the portable `rcodesign`, a toolchain for it, and the Apple
+signing configuration (`AppleSigningInfo`/`apple_signing_config`). The module
+signs Apple artifacts only; Android and Windows signers live in the consuming
+ruleset.
 
 The wrapper handles bundles and nested code, PKCS#12 certificates with
 password files, entitlements, notarization flags and signature verification.
@@ -29,9 +29,9 @@ register_toolchains("@rules_apple_codesign//toolchains:portable")
 ## Signing configuration
 
 ```starlark
-load("@rules_apple_codesign//:signing.bzl", "signing_config")
+load("@rules_apple_codesign//:signing.bzl", "apple_signing_config")
 
-signing_config(
+apple_signing_config(
     name = "app_signing",
     certificate = "signing/test.p12",
     identity = "Developer ID Application: Example",
@@ -61,14 +61,15 @@ action is `no-cache`/`no-remote` so certificates never reach a cache.
 
 ## Providers
 
-`SigningInfo` (from `@rules_apple_codesign//:providers.bzl`) is the contract
-between credential rules and signers. Documented fields are stable.
+`AppleSigningInfo` (from `@rules_apple_codesign//:providers.bzl`) is the
+contract between Apple credential rules and the Apple signer. Documented
+fields are stable.
 
 ## Documentation
 
 - [Codesign rule](docs/codesign.md)
-- [Signing configuration](docs/signing.md)
-- [Providers](docs/providers.md)
+- [Apple signing configuration](docs/signing.md)
+- [Apple providers](docs/providers.md)
 - [Toolchains](docs/toolchains.md)
 
 ## License

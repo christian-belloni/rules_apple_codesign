@@ -1,31 +1,30 @@
 <!-- Generated with Stardoc: http://skydoc.bazel.build -->
 
-Providers for signing rules.
+Providers for Apple codesigning rules.
 
-<a id="SigningInfo"></a>
+<a id="AppleSigningInfo"></a>
 
-## SigningInfo
+## AppleSigningInfo
 
 <pre>
-load("@rules_apple_codesign//:providers.bzl", "SigningInfo")
+load("@rules_apple_codesign//:providers.bzl", "AppleSigningInfo")
 
-SigningInfo(<a href="#SigningInfo-certificate">certificate</a>, <a href="#SigningInfo-extra">extra</a>, <a href="#SigningInfo-identity">identity</a>, <a href="#SigningInfo-password_env">password_env</a>, <a href="#SigningInfo-password_file">password_file</a>, <a href="#SigningInfo-password_path">password_path</a>, <a href="#SigningInfo-platform">platform</a>,
-            <a href="#SigningInfo-timestamp_url">timestamp_url</a>)
+AppleSigningInfo(<a href="#AppleSigningInfo-certificate">certificate</a>, <a href="#AppleSigningInfo-identity">identity</a>, <a href="#AppleSigningInfo-keychain">keychain</a>, <a href="#AppleSigningInfo-password_env">password_env</a>, <a href="#AppleSigningInfo-password_file">password_file</a>, <a href="#AppleSigningInfo-password_path">password_path</a>,
+                 <a href="#AppleSigningInfo-timestamp_url">timestamp_url</a>)
 </pre>
 
-Signing credentials and parameters.
+Apple codesigning credentials and parameters.
 
 **FIELDS**
 
 | Name  | Description |
 | :------------- | :------------- |
-| <a id="SigningInfo-certificate"></a>certificate |  File: the signing certificate.    |
-| <a id="SigningInfo-extra"></a>extra |  dict: platform-specific parameters.    |
-| <a id="SigningInfo-identity"></a>identity |  str: certificate subject or signing identity.    |
-| <a id="SigningInfo-password_env"></a>password_env |  str: environment variable holding the certificate password.    |
-| <a id="SigningInfo-password_file"></a>password_file |  File or None: password file passed as an action input (from password_file).    |
-| <a id="SigningInfo-password_path"></a>password_path |  str: path to a password file read at execution time (an input when it comes from password_file).    |
-| <a id="SigningInfo-platform"></a>platform |  str: windows, android or apple (informational).    |
-| <a id="SigningInfo-timestamp_url"></a>timestamp_url |  str: RFC3161 timestamp server, or empty.    |
+| <a id="AppleSigningInfo-certificate"></a>certificate |  File: the PKCS#12 certificate.    |
+| <a id="AppleSigningInfo-identity"></a>identity |  str: codesigning identity (certificate common name).    |
+| <a id="AppleSigningInfo-keychain"></a>keychain |  str: keychain holding the identity, or empty.    |
+| <a id="AppleSigningInfo-password_env"></a>password_env |  str: environment variable holding the certificate password.    |
+| <a id="AppleSigningInfo-password_file"></a>password_file |  File or None: password file passed as an action input.    |
+| <a id="AppleSigningInfo-password_path"></a>password_path |  str: path to a password file read at execution time.    |
+| <a id="AppleSigningInfo-timestamp_url"></a>timestamp_url |  str: RFC3161 timestamp server, or empty.    |
 
 

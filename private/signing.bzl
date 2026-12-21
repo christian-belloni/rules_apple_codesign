@@ -1,7 +1,7 @@
-"""The `signing_config` rule."""
+"""The `apple_signing_config` rule."""
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
-load("//private:providers.bzl", "SigningInfo")
+load("//private:providers.bzl", "AppleSigningInfo")
 
 visibility(["//:__pkg__", "//docs:__pkg__"])
 
@@ -10,18 +10,17 @@ def _signing_config_impl(ctx):
     password_path = ctx.attr.password_path or ctx.attr._password_path[BuildSettingInfo].value
     if password_file:
         password_path = password_file.path
-    return [SigningInfo(
+    return [AppleSigningInfo(
         certificate = ctx.file.certificate,
-        extra = {"keychain": ctx.attr.keychain},
         identity = ctx.attr.identity,
+        keychain = ctx.attr.keychain,
         password_env = ctx.attr.password_env,
         password_file = password_file,
         password_path = password_path,
-        platform = ctx.attr.platform,
         timestamp_url = ctx.attr.timestamp_url,
     )]
 
-signing_config = rule(
+apple_signing_config = rule(
     implementation = _signing_config_impl,
     attrs = {
         "certificate": attr.label(
@@ -44,11 +43,6 @@ signing_config = rule(
         ),
         "password_path": attr.string(
             doc = "Path to a password file read at execution time; overrides the global flag.",
-        ),
-        "platform": attr.string(
-            default = "apple",
-            doc = "Target platform (informational).",
-            values = ["android", "apple", "windows"],
         ),
         "timestamp_url": attr.string(
             doc = "RFC3161 timestamp server, where supported. No default.",

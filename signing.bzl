@@ -1,5 +1,5 @@
-"""Signing configuration."""
+"""Apple codesigning configuration."""
 
-load("//private:signing.bzl", _signing_config = "signing_config")
+load("//private:signing.bzl", _apple_signing_config = "apple_signing_config")
 
-signing_config = _signing_config
+apple_signing_config = _apple_signing_config
