@@ -1,5 +1,7 @@
 # rules_apple_codesign
 
+[![CI](https://github.com/christian-belloni/rules_apple_codesign/actions/workflows/ci.yaml/badge.svg)](https://github.com/christian-belloni/rules_apple_codesign/actions/workflows/ci.yaml)
+
 Hermetic Apple codesigning for Bazel: a normalized wrapper over Apple's
 `codesign` and the portable `rcodesign`, a toolchain for it, and the Apple
 signing configuration (`AppleSigningInfo`/`apple_signing_config`). The module

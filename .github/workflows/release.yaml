@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing tag to release
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Tags are needed for `git archive` on manual dispatch.
+          fetch-depth: 0
+      - name: Resolve tag
+        id: tag
+        run: echo "name=${{ inputs.tag_name || github.ref_name }}" >> "$GITHUB_OUTPUT"
+      - name: Build source archive
+        run: |
+          tag="${{ steps.tag.outputs.name }}"
+          version="${tag#v}"
+          mkdir -p dist
+          git archive \
+            --format=tar.gz \
+            --prefix="rules_apple_codesign-${version}/" \
+            --output="dist/rules_apple_codesign-${version}.tar.gz" \
+            "$tag"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.tag.outputs.name }}"
+          version="${tag#v}"
+          source="rules_apple_codesign-${version}.tar.gz"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${source}"
+          commit=$(git rev-parse "${tag}^{commit}")
+          integrity="sha256-$(openssl dgst -sha256 -binary "dist/${source}" | openssl base64 -A)"
+
+          {
+            echo "## Installation"
+            echo
+            echo 'Add the module to your `MODULE.bazel`:'
+            echo
+            echo '```starlark'
+            echo "bazel_dep(name = \"rules_apple_codesign\", version = \"${version}\")"
+            echo
+            echo "git_override("
+            echo "    module_name = \"rules_apple_codesign\","
+            echo "    remote = \"https://github.com/${GITHUB_REPOSITORY}.git\","
+            echo "    commit = \"${commit}\","
+            echo ")"
+            echo '```'
+            echo
+            echo "Or use the release archive:"
+            echo
+            echo '```starlark'
+            echo "archive_override("
+            echo "    module_name = \"rules_apple_codesign\","
+            echo "    integrity = \"${integrity}\","
+            echo "    strip_prefix = \"rules_apple_codesign-${version}\","
+            echo "    urls = [\"${url}\"],"
+            echo ")"
+            echo '```'
+          } > notes.md
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "dist/${source}" --clobber
+          else
+            gh release create "$tag" "dist/${source}" \
+              --title "$tag" \
+              --notes-file notes.md \
+              --generate-notes \
+              --verify-tag
+          fi
