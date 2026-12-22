@@ -26,6 +26,14 @@ def _host_triple(rctx):
 
     return cpu + "-" + os_part
 
+def _upstream_triple(triple):
+    """Maps our platform triples to the asset names upstream publishes."""
+    if triple.endswith("-unknown-linux-gnu"):
+        return triple[:-len("-gnu")] + "-musl"
+    if triple.endswith("-pc-windows-gnullvm"):
+        return triple[:-len("-gnullvm")] + "-msvc"
+    return triple
+
 def _binary_path(rctx, triple, binary):
     candidates = [binary]
     if rctx.attr.version:
@@ -37,7 +45,12 @@ def _binary_path(rctx, triple, binary):
 
 def _rcodesign_binary_repository_impl(rctx):
     triple = rctx.attr.triple or _host_triple(rctx)
+    upstream = _upstream_triple(triple)
     windows = "windows" in triple
+
+    # Copying and chmod'ing depend on the host, not on the binary's platform:
+    # a Windows binary can be fetched on a Unix host and vice versa.
+    host_windows = "windows" in rctx.os.name.lower()
     binary = "rcodesign.exe" if windows else "rcodesign"
 
     url = rctx.attr.urls.get(triple)
@@ -46,14 +59,14 @@ def _rcodesign_binary_repository_impl(rctx):
             fail("Either `urls` or `version` must be set for rcodesign.toolchain()")
         url = (rctx.attr.url_template or _DEFAULT_URL_TEMPLATE).format(
             version = rctx.attr.version,
-            triple = triple,
+            triple = upstream,
             ext = "zip" if windows else "tar.gz",
         )
     sha256 = rctx.attr.sha256s.get(triple, "")
 
     rctx.download_and_extract(url = url, sha256 = sha256)
 
-    path = _binary_path(rctx, triple, binary)
+    path = _binary_path(rctx, upstream, binary)
 
     # Expose the binary at a stable path: runfiles lookups (the codesign
     # wrapper) must not depend on the archive layout. A subdirectory keeps the
@@ -63,7 +76,7 @@ def _rcodesign_binary_repository_impl(rctx):
     if result.return_code != 0:
         fail("Failed to create the bin directory: %s" % result.stderr)
     if path != stable:
-        if windows:
+        if host_windows:
             result = rctx.execute([
                 "cmd",
                 "/c",
@@ -77,7 +90,7 @@ def _rcodesign_binary_repository_impl(rctx):
             rctx.symlink(path, stable)
 
     # Extracted archives lose the executable bit on some platforms.
-    if not windows:
+    if not host_windows:
         result = rctx.execute(["chmod", "+x", stable])
         if result.return_code != 0:
             fail("Failed to chmod the rcodesign binary: %s" % result.stderr)
