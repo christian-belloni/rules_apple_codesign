@@ -18,6 +18,9 @@ variant:
 register_toolchains("@rules_apple_codesign//toolchains:portable")
 ```
 
-The portable backend downloads a prebuilt `rcodesign` through the `rcodesign`
-module extension (see `extensions.bzl`). `@rules_apple_codesign//:rcodesign`
-re-exports the binary for rules that need it directly (for example stapling).
+The portable backend downloads prebuilt `rcodesign` binaries through the
+`rcodesign` module extension (see `extensions.bzl`): one repository per
+supported platform (`rcodesign_<triple>`) plus the host repository. The
+`//tools:portable` launcher and the public `@rules_apple_codesign//:rcodesign`
+alias `select()` the binary matching the **execution** platform, so remote
+execution never runs a foreign binary.

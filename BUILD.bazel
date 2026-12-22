@@ -18,10 +18,18 @@ string_flag(
     build_setting_default = "",
 )
 
-# The prebuilt rcodesign, for rules that staple notarization tickets.
+# The prebuilt rcodesign, for rules that staple notarization tickets. The
+# select follows the exec platform, like //tools:portable.
 alias(
     name = "rcodesign",
-    actual = "@rcodesign//:rcodesign",
+    actual = select({
+        "//tools:darwin_arm64": "@rcodesign_aarch64_apple_darwin//:rcodesign",
+        "//tools:darwin_x86_64": "@rcodesign_x86_64_apple_darwin//:rcodesign",
+        "//tools:linux_arm64": "@rcodesign_aarch64_unknown_linux_gnu//:rcodesign",
+        "//tools:linux_x86_64": "@rcodesign_x86_64_unknown_linux_gnu//:rcodesign",
+        "//tools:windows_x86_64": "@rcodesign_x86_64_pc_windows_gnullvm//:rcodesign",
+        "//conditions:default": "@rcodesign//:rcodesign",
+    }),
 )
 
 bzl_library(

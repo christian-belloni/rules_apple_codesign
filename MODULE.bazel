@@ -14,7 +14,15 @@ bazel_dep(name = "stardoc", version = "0.8.1", dev_dependency = True)
 # Prebuilt rcodesign for the portable backend.
 rcodesign = use_extension("//:extensions.bzl", "rcodesign")
 rcodesign.toolchain(version = "0.29.0")
-use_repo(rcodesign, "rcodesign")
+use_repo(
+    rcodesign,
+    "rcodesign",
+    "rcodesign_aarch64_apple_darwin",
+    "rcodesign_aarch64_unknown_linux_gnu",
+    "rcodesign_x86_64_apple_darwin",
+    "rcodesign_x86_64_pc_windows_gnullvm",
+    "rcodesign_x86_64_unknown_linux_gnu",
+)
 
 # Both variants are registered: toolchain resolution picks the native one on
 # macOS and the portable one elsewhere.

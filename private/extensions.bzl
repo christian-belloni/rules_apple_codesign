@@ -2,6 +2,18 @@
 
 load("//private:rcodesign_repository.bzl", "rcodesign_binary_repository")
 
+# Platforms with a published rcodesign archive; each gets its own repository.
+_SUPPORTED_TRIPLES = [
+    "aarch64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-gnullvm",
+    "x86_64-unknown-linux-gnu",
+]
+
+def _platform_repo_name(name, triple):
+    return name + "_" + triple.replace("-", "_").replace(".", "_")
+
 visibility(["//:__pkg__"])
 
 _rcodesign_tag = tag_class(
@@ -40,6 +52,17 @@ def _rcodesign_extension_impl(mctx):
                 urls = tag.urls,
                 version = tag.version,
             )
+            if tag.triple:
+                continue
+            for triple in _SUPPORTED_TRIPLES:
+                rcodesign_binary_repository(
+                    name = _platform_repo_name(tag.name, triple),
+                    sha256s = tag.sha256s,
+                    triple = triple,
+                    url_template = tag.url_template,
+                    urls = tag.urls,
+                    version = tag.version,
+                )
 
 rcodesign = module_extension(
     implementation = _rcodesign_extension_impl,

@@ -63,10 +63,19 @@ def find_rcodesign():
         runfiles = None
     if runfiles:
         resolver = runfiles.Create()
-        for name in ["bin/rcodesign", "bin/rcodesign.exe"]:
-            location = resolver.Rlocation("rcodesign/" + name)
-            if location and os.path.exists(location):
-                return location
+        repositories = [
+            "rcodesign",
+            "rcodesign_aarch64_apple_darwin",
+            "rcodesign_aarch64_unknown_linux_gnu",
+            "rcodesign_x86_64_apple_darwin",
+            "rcodesign_x86_64_pc_windows_gnullvm",
+            "rcodesign_x86_64_unknown_linux_gnu",
+        ]
+        for repository in repositories:
+            for name in ["bin/rcodesign", "bin/rcodesign.exe"]:
+                location = resolver.Rlocation(repository + "/" + name)
+                if location and os.path.exists(location):
+                    return location
     raise SystemExit("cannot locate the rcodesign binary; set $RCODESIGN")
 
 
