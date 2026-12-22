@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-21)
+
+- Map platform triples to the rcodesign assets upstream actually publishes (Linux musl, Windows MSVC)
+- Copy or chmod the downloaded binary based on the host OS, so every per-platform repository can be fetched from any host
+
 ## 1.0.1 (2026-12-21)
 
 - The `rcodesign` binary is selected for the execution platform (macOS, Linux or Windows, arm64 or x86_64), so remote execution never runs a foreign binary
