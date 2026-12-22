@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-21)
+
+- The `rcodesign` binary is selected for the execution platform (macOS, Linux or Windows, arm64 or x86_64), so remote execution never runs a foreign binary
+- One `rcodesign_<triple>` repository per supported platform, plus the host repository
+- Published `bzl_library` targets for downstream Stardoc builds
+
 ## 1.0.0 (2026-12-21)
 
 - First stable release: hermetic Apple codesigning for Bazel
