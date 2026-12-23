@@ -1,7 +1,10 @@
 # Toolchains
 
-`rules_apple_codesign` declares the `apple_codesign_toolchain_type` with one
-field, `codesign` (the wrapper executable).
+`rules_apple_codesign` declares the `apple_codesign_toolchain_type` with two
+fields: `codesign` (the wrapper's `FilesToRunProvider`) and
+`codesign_runfiles` (the wrapper target's runfiles: the Python entry point, its
+dependencies and the rcodesign data). Rules that run the wrapper declare the
+latter as inputs; `FilesToRunProvider` alone does not expose them in Bazel 9.
 
 Two toolchains are declared in `//toolchains`:
 

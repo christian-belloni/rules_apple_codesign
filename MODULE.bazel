@@ -1,6 +1,6 @@
 module(
     name = "rules_apple_codesign",
-    version = "1.0.2",
+    version = "1.0.3",
     bazel_compatibility = [">=8.7.0"],
     compatibility_level = 1,
 )

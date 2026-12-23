@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-23)
+
+- `codesign_toolchain` also exposes `codesign_runfiles`, the wrapper target's runfiles: `FilesToRunProvider` alone does not expose them in Bazel 9, so rules consuming the wrapper could not find its Python entry point or rcodesign data
+- The wrapper binaries no longer rely on implicit `__init__.py` creation
+
 ## 1.0.2 (2026-12-21)
 
 - Map platform triples to the rcodesign assets upstream actually publishes (Linux musl, Windows MSVC)

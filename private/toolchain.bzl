@@ -5,8 +5,10 @@ visibility(["//:__pkg__", "//docs:__pkg__", "//toolchains:__pkg__"])
 CODESIGN_TOOLCHAIN_TYPE = Label("//:codesign_toolchain_type")
 
 def _codesign_toolchain_impl(ctx):
+    codesign = ctx.attr.codesign[DefaultInfo]
     return [platform_common.ToolchainInfo(
-        codesign = ctx.attr.codesign[DefaultInfo].files_to_run,
+        codesign = codesign.files_to_run,
+        codesign_runfiles = codesign.default_runfiles,
     )]
 
 codesign_toolchain = rule(

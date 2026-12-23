@@ -14,6 +14,8 @@ py_library(
 py_binary(
     name = "native",
     srcs = ["native.py"],
+    # The package ships its own __init__.py; do not create an empty one.
+    legacy_create_init = 0,
     main = "native.py",
     deps = [":codesign_lib"],
 )
@@ -59,6 +61,7 @@ py_binary(
 py_binary(
     name = "portable",
     srcs = ["portable.py"],
+    legacy_create_init = 0,
     # The toolchain executable is built in the exec configuration, so this
     # select picks the rcodesign binary of the execution platform.
     data = select({
