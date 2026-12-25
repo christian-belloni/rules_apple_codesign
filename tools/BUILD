@@ -11,15 +11,6 @@ py_library(
     ],
 )
 
-py_binary(
-    name = "native",
-    srcs = ["native.py"],
-    # The package ships its own __init__.py; do not create an empty one.
-    legacy_create_init = 0,
-    main = "native.py",
-    deps = [":codesign_lib"],
-)
-
 [
     config_setting(
         name = "darwin_arm64",

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 (2026-12-25)
+
+- The portable `rcodesign` backend is now the only codesigning backend, on
+  every host including macOS. The non-hermetic Apple `codesign`/`productsign`
+  backend, the `//toolchains:native` toolchain, and `tools/native.py` are
+  removed.
+- `rcodesign` signs ad-hoc when no certificate is configured; certificates are
+  supplied as a PKCS#12 file plus password file or environment variable.
+- `apple_signing_config` and `AppleSigningInfo` no longer carry the
+  native-only `identity` and `keychain` fields.
+- `compatibility_level` is bumped to 2.
+
 ## 1.0.3 (2026-12-23)
 
 - `codesign_toolchain` also exposes `codesign_runfiles`, the wrapper target's runfiles: `FilesToRunProvider` alone does not expose them in Bazel 9, so rules consuming the wrapper could not find its Python entry point or rcodesign data

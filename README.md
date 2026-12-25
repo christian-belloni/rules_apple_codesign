@@ -2,27 +2,29 @@
 
 [![CI](https://github.com/christian-belloni/rules_apple_codesign/actions/workflows/ci.yaml/badge.svg)](https://github.com/christian-belloni/rules_apple_codesign/actions/workflows/ci.yaml)
 
-Hermetic Apple codesigning for Bazel: a normalized wrapper over Apple's
-`codesign` and the portable `rcodesign`, a toolchain for it, and the Apple
-signing configuration (`AppleSigningInfo`/`apple_signing_config`). The module
-signs Apple artifacts only; Android and Windows signers live in the consuming
+Hermetic Apple codesigning for Bazel: a normalized wrapper over the portable
+`rcodesign` (apple-codesign), a toolchain for it, and the Apple signing
+configuration (`AppleSigningInfo`/`apple_signing_config`). The module signs
+Apple artifacts only; Android and Windows signers live in the consuming
 ruleset.
+
+The portable backend is the only backend and runs on every host, including
+macOS. Apple's native `codesign`/`productsign` and keychain identities are not
+used.
 
 The wrapper handles bundles and nested code, PKCS#12 certificates with
 password files, entitlements, notarization flags and signature verification.
-It runs on macOS with the native tools, and on any host through
-[rcodesign](https://crates.io/crates/apple-codesign).
+It runs through [rcodesign](https://crates.io/crates/apple-codesign) on every
+host, including macOS.
 
 ## Setup
 
 ```starlark
 # MODULE.bazel
-bazel_dep(name = "rules_apple_codesign", version = "0.1.0")
+bazel_dep(name = "rules_apple_codesign", version = "2.0.0")
 ```
 
-The module registers both codesign toolchains: the native one is restricted to
-macOS execution and wins there, the portable one runs everywhere else. To
-force one variant:
+The module registers the portable toolchain on every host:
 
 ```starlark
 register_toolchains("@rules_apple_codesign//toolchains:portable")
@@ -36,14 +38,14 @@ load("@rules_apple_codesign//:signing.bzl", "apple_signing_config")
 apple_signing_config(
     name = "app_signing",
     certificate = "signing/test.p12",
-    identity = "Developer ID Application: Example",
     password_file = "signing/password",
 )
 ```
 
 Passwords come from a file read at execution time (`password_file` /
 `password_path`, preferred) or from the environment variable named by
-`password_env`. They never appear in argv.
+`password_env`. They never appear in argv. Omitting `certificate` produces an
+ad-hoc signature.
 
 ## Signing an artifact
 

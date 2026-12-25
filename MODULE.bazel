@@ -1,8 +1,8 @@
 module(
     name = "rules_apple_codesign",
-    version = "1.0.3",
+    version = "2.0.0",
     bazel_compatibility = [">=8.7.0"],
-    compatibility_level = 1,
+    compatibility_level = 2,
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
@@ -24,8 +24,6 @@ use_repo(
     "rcodesign_x86_64_unknown_linux_gnu",
 )
 
-# Both variants are registered: toolchain resolution picks the native one on
-# macOS and the portable one elsewhere.
-register_toolchains("//toolchains:native")
-
+# The portable rcodesign backend is the only codesigning toolchain, on every
+# host (including macOS).
 register_toolchains("//toolchains:portable")

@@ -29,8 +29,7 @@ def declare_codesign_toolchain(name, exec_compatible_with = [], tags = [], **kwa
 
     Args:
         name: Name of the resulting `toolchain` target.
-        exec_compatible_with: Constraints on the execution platform; pass
-            `["@platforms//os:macos"]` for the native backend.
+        exec_compatible_with: Optional constraints on the execution platform.
         tags: Tags for the toolchain targets, e.g. `["manual"]` for prebuilt binaries.
         **kwargs: Forwarded to `codesign_toolchain`.
     """

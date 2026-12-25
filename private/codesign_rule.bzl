@@ -16,8 +16,6 @@ def _codesign_impl(ctx):
     args = ctx.actions.args()
     args.add("--input", source)
     args.add("--output", out)
-    if signing.identity:
-        args.add("--identity", signing.identity)
     inputs = [source]
     if signing.certificate:
         args.add("--certificate", signing.certificate)
@@ -28,8 +26,6 @@ def _codesign_impl(ctx):
         inputs.append(signing.password_file)
     if signing.password_env:
         args.add("--password-env", signing.password_env)
-    if signing.keychain:
-        args.add("--keychain", signing.keychain)
     if signing.timestamp_url:
         args.add("--timestamp-url", signing.timestamp_url)
     if ctx.attr.notarization:

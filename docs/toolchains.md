@@ -6,20 +6,14 @@ fields: `codesign` (the wrapper's `FilesToRunProvider`) and
 dependencies and the rcodesign data). Rules that run the wrapper declare the
 latter as inputs; `FilesToRunProvider` alone does not expose them in Bazel 9.
 
-Two toolchains are declared in `//toolchains`:
+One toolchain is declared in `//toolchains`:
 
 | Target | Backend | Execution platform |
 | :-- | :-- | :-- |
-| `//toolchains:native` | Apple `codesign` | macOS only |
-| `//toolchains:portable` | `rcodesign` | any host |
+| `//toolchains:portable` | `rcodesign` | any host, including macOS |
 
-`MODULE.bazel` registers both, so macOS resolves the native one and other
-hosts the portable one. Register one explicitly from the root module to force a
-variant:
-
-```starlark
-register_toolchains("@rules_apple_codesign//toolchains:portable")
-```
+`MODULE.bazel` registers the portable toolchain. Apple's native `codesign` and
+`productsign` backend is not provided.
 
 The portable backend downloads prebuilt `rcodesign` binaries through the
 `rcodesign` module extension (see `extensions.bzl`): one repository per

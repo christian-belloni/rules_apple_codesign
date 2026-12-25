@@ -12,8 +12,6 @@ def _signing_config_impl(ctx):
         password_path = password_file.path
     return [AppleSigningInfo(
         certificate = ctx.file.certificate,
-        identity = ctx.attr.identity,
-        keychain = ctx.attr.keychain,
         password_env = ctx.attr.password_env,
         password_file = password_file,
         password_path = password_path,
@@ -25,13 +23,7 @@ apple_signing_config = rule(
     attrs = {
         "certificate": attr.label(
             allow_single_file = True,
-            doc = "PKCS#12 certificate or platform key material. Omit to use the keychain.",
-        ),
-        "identity": attr.string(
-            doc = "Signing identity, e.g. the certificate subject common name.",
-        ),
-        "keychain": attr.string(
-            doc = "Keychain holding the identity; the default search list when empty.",
+            doc = "PKCS#12 certificate. Omit to sign ad-hoc.",
         ),
         "password_env": attr.string(
             default = "SIGNING_CERT_PASSWORD",
@@ -51,5 +43,5 @@ apple_signing_config = rule(
             default = Label("//:signing_password_path"),
         ),
     },
-    doc = "Declares signing credentials (certificate, identity and password source).",
+    doc = "Declares signing credentials (certificate and password source).",
 )
